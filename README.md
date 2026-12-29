@@ -67,3 +67,5 @@ flowchart LR
 ## 项目说明
 
 本项目是深度学习课程方向二的作品。项目组确定目标、选择样本、复听并修订结论，Codex 协助实现、运行实验和整理材料。[版本与第三方说明](docs/NOTICES.md) 记录了公开范围和素材来源。原始 [RC11 归档](https://github.com/alarmter/MuseScope/releases/tag/v5.0.0-rc.11) 保持不变。
+
+QAQ
