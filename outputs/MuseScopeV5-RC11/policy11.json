@@ -1,0 +1,180 @@
+{
+ "policy": {
+  "cut": -2.9708711922168733,
+  "contextCut": -4.862367212772369,
+  "adv": 0.2,
+  "add": 1.9286717258393764
+ },
+ "frontier": [
+  {
+   "adv": 0.2,
+   "metrics": {
+    "synthetic": {
+     "top": 843,
+     "pos": 896,
+     "hit": 849,
+     "retained": 333,
+     "prior": 333,
+     "alarm": 79,
+     "neg": 448,
+     "show": 937
+    },
+    "stress": {
+     "top": 274,
+     "pos": 320,
+     "hit": 275,
+     "retained": 108,
+     "prior": 108,
+     "alarm": 40,
+     "neg": 160,
+     "show": 322
+    },
+    "real": {
+     "top": 75,
+     "pos": 88,
+     "hit": 76,
+     "retained": 62,
+     "prior": 62,
+     "alarm": 4,
+     "neg": 44,
+     "show": 83
+    },
+    "natural": {
+     "top": 33,
+     "pos": 90,
+     "hit": 45,
+     "retained": 42,
+     "prior": 42,
+     "alarm": 0,
+     "neg": 0,
+     "show": 405
+    }
+   },
+   "deficit": 0,
+   "objective": 0.754009402056277
+  },
+  {
+   "adv": 0.8,
+   "metrics": {
+    "synthetic": {
+     "top": 843,
+     "pos": 896,
+     "hit": 849,
+     "retained": 333,
+     "prior": 333,
+     "alarm": 79,
+     "neg": 448,
+     "show": 937
+    },
+    "stress": {
+     "top": 274,
+     "pos": 320,
+     "hit": 275,
+     "retained": 108,
+     "prior": 108,
+     "alarm": 40,
+     "neg": 160,
+     "show": 322
+    },
+    "real": {
+     "top": 75,
+     "pos": 88,
+     "hit": 76,
+     "retained": 62,
+     "prior": 62,
+     "alarm": 4,
+     "neg": 44,
+     "show": 83
+    },
+    "natural": {
+     "top": 31,
+     "pos": 90,
+     "hit": 45,
+     "retained": 42,
+     "prior": 42,
+     "alarm": 0,
+     "neg": 0,
+     "show": 405
+    }
+   },
+   "deficit": 0,
+   "objective": 0.7484538465007214
+  },
+  {
+   "adv": 2.0,
+   "metrics": {
+    "synthetic": {
+     "top": 840,
+     "pos": 896,
+     "hit": 849,
+     "retained": 333,
+     "prior": 333,
+     "alarm": 79,
+     "neg": 448,
+     "show": 937
+    },
+    "stress": {
+     "top": 274,
+     "pos": 320,
+     "hit": 275,
+     "retained": 108,
+     "prior": 108,
+     "alarm": 40,
+     "neg": 160,
+     "show": 322
+    },
+    "real": {
+     "top": 75,
+     "pos": 88,
+     "hit": 76,
+     "retained": 62,
+     "prior": 62,
+     "alarm": 4,
+     "neg": 44,
+     "show": 83
+    },
+    "natural": {
+     "top": 27,
+     "pos": 90,
+     "hit": 45,
+     "retained": 42,
+     "prior": 42,
+     "alarm": 0,
+     "neg": 0,
+     "show": 405
+    }
+   },
+   "deficit": 0,
+   "objective": 0.7365056818181818
+  }
+ ],
+ "addLimits": {
+  "simple": {
+   "limit": 2,
+   "n": 224,
+   "floor": 0.0
+  },
+  "poly": {
+   "limit": 2,
+   "n": 224,
+   "floor": 1.9286717258393764
+  },
+  "stress": {
+   "limit": 1,
+   "n": 160,
+   "floor": 0.0
+  },
+  "real": {
+   "limit": 0,
+   "n": 44,
+   "floor": 0.0
+  }
+ },
+ "protect": {
+  "simple": -0.22841429710388184,
+  "poly": -0.9951034784317017,
+  "stress": -0.7572528719902039,
+  "real": -2.770871192216873,
+  "natural": -4.612367212772369
+ }
+}

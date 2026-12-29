@@ -1,0 +1,39 @@
+.folio,#sync{padding:22px 24px;margin-top:16px;background:var(--panel);border-radius:18px;border:1px solid var(--line)}
+.folio .row{justify-content:space-between}.folio h2{margin:5px 0}.folio p,#sync p{font-size:14px;line-height:1.7;margin:6px 0 12px}
+.folio button,#sync button,.folio select,.folio label,#sync label{font-size:14px;min-height:36px;padding:5px 12px}
+.folio button[aria-pressed=true],#sync button[aria-pressed=true]{background:var(--blue);color:var(--panel);border-color:var(--blue)}
+.folio select{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:9px}
+#sync{padding:12px 16px;margin-top:0;background:var(--soft);border:0}
+#sync p{margin:6px 0 0}.lineButtons,.route,#practice,.channel,.axis,.bookmark{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lineButtons label{display:flex;align-items:center;gap:5px}.lineButtons input{accent-color:var(--blue)}
+#insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin-top:15px}
+#insights button{padding:18px;display:flex;flex-direction:column;align-items:start;text-align:left;justify-content:flex-start;gap:6px;background:var(--tint);white-space:normal;border:1px solid transparent}
+#insights button:nth-child(even){background:var(--warm)}
+#insights button:hover{border-color:var(--blue)}#insights strong{font-size:18px}
+#insights small{font-size:14px;font-weight:400;line-height:1.65}#insights b{color:var(--blue);margin-top:auto}
+#insights button:nth-child(even) b{color:var(--rust)}
+.chapter{margin-top:22px} .folio h3{margin:0;font-size:18px}
+.route,.bookmark{border-top:1px solid var(--line);padding:10px 0}
+.route strong{min-width:72px}.route button:first-of-type{background:var(--tint);color:var(--blue)}
+.route span{font-size:13px;color:var(--dim)}.axis,.channel{padding:7px 0;flex-wrap:nowrap}
+.axis strong,.channel strong{font-size:14px;flex:0 0 65px}
+.folio .strip{padding:0;flex:1;position:relative;min-width:0;height:40px;background:var(--soft);overflow:hidden;cursor:crosshair;touch-action:manipulation}
+.strip svg{height:100%;width:100%;stroke:var(--blue);fill:var(--tint);stroke-width:1.7}
+.axis:nth-child(2) svg,.channel:nth-child(even) svg{stroke:var(--rust);fill:var(--warm)}
+.strip:after{position:absolute;left:var(--tick,0%);top:0;bottom:0;width:2px;content:'';background:var(--ink)}
+#practice{margin:12px 0;flex-wrap:nowrap}#scrub{flex:1;min-width:45px}
+#practice b,.channel output{font-size:14px;font-variant-numeric:tabular-nums}
+.channel output{width:40px}.channel input{width:min(13vw,142px)}.folio input{accent-color:var(--blue)}
+#events{margin-top:12px}#events p{width:100%;margin:0;color:var(--dim);font-size:13px}
+#goCard{margin-left:auto}.folio .fine{font-size:13px;margin:10px 0 0}.bookmark button:last-child{margin-left:auto}
+#lab summary{font-weight:600;cursor:pointer}#lab table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;margin:14px 0;font-variant-numeric:tabular-nums}
+#lab td,#lab th{padding:10px 3px;border-bottom:1px solid var(--line)}#lab tr:last-child td{color:var(--blue);font-weight:700}
+#cacheText{font-size:13px}#jump{color:var(--blue);margin-left:auto;min-height:32px;padding:4px}#toNote{margin-left:0}
+@media(max-width:820px){
+ .folio,#sync{padding:13px}.folio .eyebrow{font-size:10px;letter-spacing:1px}
+ .folio button,#sync button,.folio label,#sync label{padding:5px 8px;font-size:13px}
+ .channel{display:grid;grid-template-columns:1fr auto auto auto auto;gap:6px}.channel input{width:18vw}
+ .channel .strip{grid-row:2;grid-column:1/-1;width:100%}#lab table{font-size:12px}
+ .summary #segmentsText{order:4;width:100%}.summary #jump{font-size:13px}
+ #practice{flex-wrap:wrap}#practice b{font-size:12px}.lineButtons{gap:6px}
+}

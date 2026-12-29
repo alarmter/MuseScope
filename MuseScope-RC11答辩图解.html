@@ -1,0 +1,28 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><title>MuseScope · RC11 答辩备查</title>
+<style>body{font:clamp(16px,1.45vw,25px)/1.55 "Microsoft YaHei",sans-serif;margin:4vw auto;width:90%;max-width:1450px;color:#24243a;background:#f8f6ef}header,a,b{color:#444790}header{font-weight:bold}h1{font-size:2em;margin:.4em 0}section{display:grid;grid-template-columns:1fr 1fr;gap:.65em;text-align:center}article{background:#e9ebf7;padding:.65em}strong{display:block;font-size:1.15em}aside{grid-column:span 2;padding:.55em;background:#fff}aside:last-child{color:white;background:#36396e}small{font-size:.82em}details{border-top:1px solid #cbc8be;padding:.65em 0}summary{cursor:pointer;font-weight:bold}p{margin:.6em 0}a{margin-right:1em}@media print{details>*{display:block}body{font-size:14px}h2{break-before:page}}</style>
+<header>MuseScope 回响　 /　 RC11　 ·　 自主训练部分</header>
+<h1>换了唱法，怎样找回同一段旋律？</h1>
+<section><aside>原段 × 一个候选段　→　提取两段之间的 64 个比较特征</aside>
+<article><strong>↓ 局部对齐　31 → 40 → 16</strong>音高走向在时间上能否对齐？<br>得到向量 a，另算对齐分 D</article>
+<article><strong>↓ 结构与音高　33 → 40 → 16</strong>两段的整体结构和音高关系是否相似？<br>得到向量 b</article>
+<aside><strong>↓ 拼接 a、b 和逐元素乘积 a ⊙ b　→　48 → 24 → 1</strong>保留两路线索，同时学习它们的相互作用。输出加上 0.5 × D，得到融合分 F。</aside>
+<aside>↓ 三个随机种子的网络输出取平均　·　配对分 = 0.25 × D + 0.75 × F</aside>
+<aside>推荐策略　｜　结合候选列表、音高质量和邻近片段，决定排序或拒绝推荐</aside></section>
+<p><b>训练时</b>　区分正负配对，让正确段超过最像的错误段，无答案时压低最高错分。</p>
+<small>图中数字是特征维度。每个网络 5,330 个可训练参数。分数是相对排序依据，不代表正确概率。</small>
+<h2>老师可能追问的细节　·　点击展开</h2>
+<div id=q></div>
+<script>
+const qa=[
+['一个训练样本怎么构造？','受控场景包含 6 段，组成 15 个无序配对，2 对为正、13 对为负。逐段作查询，4 段各有一个对应段，另 2 段无对应段。正例依据已知来源关系构造，困难负例可以共享相似伴奏但主题不同。天然整曲不直接当作可靠负标签。'],
+['网络怎样更新？','两支都是全连接层、LayerNorm、SiLU、全连接层和 Tanh。分类项用正负分别归一化的二元逻辑损失。排序项用 softplus(1 + 最高错分 − 正确分)，拒识项用 softplus(无目标最高分 + 0.5)。每头损失为分类 + 0.35 × 排序 + 0.18 × 拒识。总损失为 0.45 × 对齐头损失 + 融合头损失。反向传播后用 AdamW 更新。'],
+['超参数与过拟合防护？','学习率 0.003，权重衰减 0.025，每个种子 180 个更新步，种子为 11、23、47。按来源组加权，训练时随机遮掉约 5.5% 的特征维度。标准化统计来自训练集。校准与评估分开。这些措施不能保证在不同曲风上都有效。'],
+['为什么选小网络？','输入已经概括了两个片段的关系。有限监督下，用小网络学习组合方式，可以直接同传统特征融合做比较。MERT 特征提取、分轨和人声音高估计使用预训练组件。没有从零训练音频大模型。'],
+['和传统算法比，究竟赢在哪里？','60 组合成场景，每组 6 次查询。240 次有答案时，首位命中从 154 次升到 214 次。120 次无答案时，误报从 27 次升到 35 次。比较的是两套系统，单靠这张表无法把提升全部归因于某一层。组内共享来源，不能当成 360 段独立录音。'],
+['怎么当场举出命中、误报、漏报？','G34-Q4 的目标是第 3 段，传统融合把它排第二，RC11 排第一。G26-Q6 没有目标，RC11 推荐了第 3 段。G34-Q1 的目标是第 2 段，传统方法找到了，RC11 拒绝推荐。编号仅用于追溯。'],
+['为什么不直接提高门限？','提高门限可能同时拒绝正确片段。可以先在校准集对比不同门限下的命中和误报，再冻结规则，用新来源做一次独立评估。不能拿这 36 条备查记录反复挑参数。'],
+['真人试听验证了什么？','《夜的第七章》模型推荐 03:15，手动后移约 2.5 秒才更贴合。《七里香》静音其他声部后铺垫减弱，吉他轨仍有残留。可以说明工具帮助定位、比较和复听，不能证明模型准确识别了纯弦乐或听众情绪。'],
+['AI 做了什么，你做了什么？','按真实分工讲。Codex 协助实现代码、执行训练和测试、整理界面及制作视频。本人确定产品目标和验收标准，实际做同步试听与静音对照，发现截断和错位，提出改动并审改文稿。准备演示一条实际反馈如何改变最终作品。']
+];for(let [q,a] of qa)document.getElementById('q').insertAdjacentHTML('beforeend','<details><summary>'+q+'</summary><p>'+a+'</p></details>')
+</script>
+<p><a href="outputs/MuseScopeV5-RC11/收尾核验/逐项核验.html">逐项核验</a><a href="MuseScope-RC11答辩测试记录.csv">36 条备查记录</a><a href="outputs/MuseScopeV5-RC11/fit11.py">训练代码</a><a href="outputs/MuseScopeV5-RC11/decision11.py">推荐策略</a></p></html>

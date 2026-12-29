@@ -1,0 +1,13 @@
+.env*
+__pycache__/
+.venv/
+runtime/
+local_audio/
+*.mp3
+*.flac
+*.wav
+*.mp4
+*.zip
+*.docx
+*.pptx
+*.pdf

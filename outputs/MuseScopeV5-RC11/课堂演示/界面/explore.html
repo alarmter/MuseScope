@@ -1,0 +1,37 @@
+<section id="deep" class="folio">
+<div class="row"><div><div class="eyebrow">01　 /　 LISTEN CLOSER</div><h2>听见变化</h2></div><button id="goMix" class="soft">全曲拆听 ↓</button></div>
+<section id="tour" class="listeningPanel"><div class="row"><h2>全曲旅程</h2><button id="tourPlay" class="primary">▶ 串听关键时刻</button></div><p id="tourSummary"></p><div id="moments"></div></section>
+<div id="insights"></div>
+<div class="chapter"><h3>几个值得回听的高点</h3><p>各项分别寻找持续较强的 10 秒，可以落在同一处。你的情感高潮由你标记，可随卡片导出。</p></div>
+<div id="landmarks"></div><div class="lineButtons"><button id="myPeak">标记此刻为我的高潮</button><button id="replayPeak" hidden></button><button id="forgetPeak" hidden>移除标记</button></div>
+<div class="chapter"><h3>主题足迹</h3><p>每行以蓝色时间为参照，比较其他位置。不同参照可能指向同一主题，编号只区分对照组。</p></div>
+<div id="motifs"></div>
+<div class="chapter"><h3>声音的层次</h3><p id="dimensions"></p></div>
+<div id="axes"></div>
+<p class="fine">曲线从左至右覆盖全曲，越高表示曲内相对值越大。密度按起音估计，明暗按高频能量估计。点击任一位置回听。</p>
+</section>
+<section id="consoleBox" class="folio">
+<div class="row"><div><div class="eyebrow">02　 /　 ARRANGEMENT</div><h2>全曲拆听</h2></div><button class="primary" id="whole">生成分轨</button></div>
+<p id="busHint"></p><p id="wholeInfo"></p>
+<div class="lineButtons" id="views" hidden><button data-view="level">整体强弱</button><button data-view="dynamic">各轨起伏</button><button data-view="share">能量占比</button></div><p id="plotLegend"></p><div id="channels"></div><div id="events" class="lineButtons"></div><p id="mixRead" role="status"></p>
+<div id="barActions" class="lineButtons">
+<button id="original" aria-pressed="true">原曲</button><button id="bus" hidden>分轨混音</button><button id="resetBus" hidden>重置混音</button>
+<label>保调变速 <select id="tempo"><option value=".5">0.5×</option><option value=".8">0.8×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></label>
+</div>
+<div id="practice"><button id="listenNow" class="primary">播放</button><input type="range" id="scrub" aria-label="拆听播放位置" min="0" step=".05"><b id="clockNow"></b></div>
+<div class="lineButtons" id="loopSet"><button id="setIn">设起点</button><button id="setOut">设终点</button><button id="repeat">循环</button><button id="useA">用 A 段</button><button id="star" class="soft">＋ 收藏片段</button></div>
+<p id="interval"></p><div id="favorites"></div><div class="lineButtons"><button class="plain" id="backMap">↑ 返回全曲地图</button><button class="plain" id="goCard">赏析卡片 ↓</button></div><p class="fine">收藏保存在此浏览器，重新导入相同文件即可找回。全曲分轨仅在本页保留，切歌或刷新后释放。</p>
+</section>
+<section id="study" class="folio"><div class="eyebrow">03　 /　 MUSIC LAB</div><h2>乐理学习 · 实验</h2><div id="theory"></div><p class="fine">只给出曲内候选。鼓点可能有倍速或半速解释，和声仅统计较突出的大小三和弦，不提供和弦进行。复杂和声及转调会影响结果。</p></section>
+<details id="lab" class="folio">
+<summary>模型实验室　·　对照结果与本地数据</summary>
+<section id="duel" class="listeningPanel">
+<div class="row"><h2>同一段原曲，两种检索方法</h2><select id="comparison" aria-label="选择原段"></select></div>
+<div id="contest"></div><p id="verdict"></p><div class="lineButtons"><button id="race" class="primary">▶ 依次试听</button><button id="stopRace">停止</button><button id="useMark">使用当前 A 段</button></div>
+<p class="fine">传统融合使用音色、移调对齐与自相似特征。两种方法比较同一批 15 秒片段，均展示各自首位。未过线的最高分片段仅供检查。原曲没有完整真值，分歧不代表胜负。</p><div id="balance"></div></section><div id="rankRow" hidden><span id="rankText"></span> <button id="compare"></button></div>
+<p>四种方法使用相同的 60 组新合成片段。240 次有目标查询统计命中，120 次无目标查询统计误报。误报越低越好。</p>
+<label>条件 <select id="condition"><option value="-1">全部条件</option><option value="0">基础合成</option><option value="1">加入伴奏</option><option value="2">伴奏与时间扰动</option></select></label>
+<table><thead><tr><th>方法</th><th>首位</th><th>前三</th><th>误报</th></tr></thead><tbody id="studyRows"></tbody></table>
+<p id="tradeoff"></p><p class="fine">传统方法用另外 24 组选择阈值，RC11 使用原有参数，未统一误报率。实验只说明同源合成器上的差异，无法证明在真实歌曲中普遍领先。</p>
+<div class="lineButtons"><button id="flush">清除分析缓存</button><span id="cacheText" role="status"></span></div>
+<p class="fine">本机版将新歌分析特征保存在当前浏览器，最多保留最近 6 份。不存音频。清除后重新导入生效，已有收藏独立保留。</p></details>

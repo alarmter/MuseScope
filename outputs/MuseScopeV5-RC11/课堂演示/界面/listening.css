@@ -1,0 +1,70 @@
+#overview,#findings,#mix,#journal{padding:20px 24px;border:1px solid var(--line);background:var(--panel);border-radius:18px;margin-top:16px}
+#overview{margin-top:0;border-radius:18px 18px 0 0;padding:10px 21px 0}
+#deck{border-top:0;border-radius:0 0 18px 18px;padding:9px 21px 12px}
+.summary,#journey{display:flex;align-items:center;gap:14px}
+#segmentsText,#mixHint,#cardHint,#mixFoot,#times{font-size:13px;color:var(--dim)}
+#toNote,#peak{margin-left:auto;min-height:32px;padding:4px;color:var(--blue);white-space:nowrap}
+#ribbon{display:flex;gap:0;margin-top:6px;border-radius:8px;overflow:hidden}
+#ribbon .seg{border:0;border-radius:0;padding:0;min-width:0;min-height:32px;overflow:hidden;border-right:2px solid var(--panel);white-space:nowrap;background:var(--soft);color:var(--ink);font-size:13px}
+#ribbon .g0{background:var(--blue);color:var(--panel)}
+#ribbon .g1{background:var(--rust);color:var(--panel)}
+#ribbon .g2{background:var(--ink);color:var(--paper)}
+#ribbon .return{background-image:repeating-linear-gradient(115deg,transparent 0 6px,#ffffff29 6px 9px)}
+#ribbon .seg:is(:hover,:focus-visible){outline:3px solid var(--orange);outline-offset:-3px}
+#arc{position:relative;height:clamp(46px,7vh,86px);margin-top:5px}
+#arcSeek,#curve{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#curve{color:var(--blue);stroke:currentColor;stroke-width:2;fill:none}
+#cursorLine{position:absolute;width:2px;background:var(--rust);height:100%}
+#arcSeek{opacity:0;cursor:pointer}
+#arc:focus-within{outline:1px solid var(--blue)}
+#journey{border-bottom:1px solid var(--line);padding:5px 0 8px;font-size:14px}
+#journey strong{color:var(--rust);white-space:nowrap}
+#rail{height:52px;margin:6px 0}
+#highlights{flex-wrap:wrap;margin-top:14px}
+#highlights:empty,#mixFoot:empty{display:none}
+#highlights button,.instrument button{font-size:14px;min-height:36px;padding:6px 13px;font-variant-numeric:tabular-nums}
+#highlights .active,.instrument .playing{background:var(--tint);color:var(--blue);border-color:var(--blue)}
+#findings{background:var(--tint);border:0;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+#story h2{margin:6px 0}
+#story p,.instrument p{color:var(--ink);line-height:1.8;font-size:16px;margin:0}
+.mini{padding:14px 20px;background:var(--panel);border-radius:12px;font-size:14px}
+#measures p{font-size:14px;margin:6px 0 0;color:var(--ink);font-variant-numeric:tabular-nums}
+#mixHint,#cardHint{margin:6px 0}
+.instrument{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+.instrument strong{color:var(--blue)}
+.instrument p{font-size:15px}
+#mixState{color:var(--rust);font-size:14px}
+#note{padding:14px;width:100%;font:inherit;font-size:16px;line-height:1.7;resize:vertical;border-radius:12px;color:var(--ink);background:var(--paper);border:1px solid var(--line)}
+#journal{margin-bottom:30px}
+@media(min-width:821px) and (max-height:870px){
+body:has(#stage:not([hidden])) header{height:60px}
+#workspace{padding:11px 0}#trackHead{margin-bottom:10px}#trackHead .thumb{height:46px;width:46px}#title{font-size:22px}
+#highlights{margin-top:10px}#pairhead{margin:9px 0}.clip{padding:10px 18px}.controls{padding:10px 0}
+#rail{height:39px}#deck{padding:8px 21px}#journey{padding:1px 0 3px}
+}
+@media(max-width:820px){
+#overview,#findings,#mix,#journal,#deck{padding:12px}
+#overview{padding-bottom:0}#trackHead{margin-bottom:9px}
+#findings,.instrument{grid-template-columns:1fr;gap:6px}
+#overview h2,#journal h2{font-size:18px}
+.summary,#journey{gap:6px;font-size:13px}
+#segmentsText{font-size:11px}
+#toNote,#peak{font-size:13px}
+#journey{flex-wrap:wrap}#arcText{order:3;width:100%}
+#highlights{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:3px}
+#highlights button{flex-shrink:0;font-size:13px}
+#rail{height:36px}#arc{height:42px}
+#ribbon .seg{font-size:12px}
+#pairhead{margin:9px 0}
+#journal button{font-size:14px}
+#note{min-height:120px}
+}
+
+@media(max-width:820px){
+ #highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+ #highlights button{padding:5px 1px;font-size:clamp(11px,3.15vw,14px)}
+ #result:not([hidden]){display:flex;flex-direction:column}
+ #result .controls{order:-1;padding:6px 0;align-items:center}
+ #result .controls .buttons{width:100%;justify-content:space-between}
+ .summary{flex-wrap:wrap}
+}
